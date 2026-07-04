@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة رسمية - تحالف دولي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FBF8F1', warm: '#F5EFE0', parchment: '#F0E8D5',
+                        ink: '#1A1612', darkBrown: '#2C2418',
+                        gold: { light: '#E8D5A3', DEFAULT: '#C9A84C', dark: '#8B6914', deep: '#6B4F0A' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Noto Naskh Arabic', serif; background-color: #E8E0D0; }
+        .font-amiri { font-family: 'Amiri', serif; }
+        .font-tajawal { font-family: 'Tajawal', sans-serif; }
+        .paper-bg { background: linear-gradient(180deg, #FBF8F1 0%, #F5EFE0 40%, #F0E8D5 100%); min-height: 100vh; }
+        .gold-line { height: 4px; background: linear-gradient(90deg, transparent 5%, #C9A84C 30%, #E8D5A3 50%, #C9A84C 70%, transparent 95%); }
+        .gold-line-thin { height: 1px; background: linear-gradient(90deg, transparent, #C9A84C, transparent); }
+        .ornament { display: flex; align-items: center; justify-content: center; gap: 14px; }
+        .ornament .ln { width: 100px; height: 1px; background: linear-gradient(90deg, transparent, #C9A84C); }
+        .ornament .ln:last-child { background: linear-gradient(90deg, #C9A84C, transparent); }
+        .hero-img-wrap { position: relative; max-width: 920px; margin: 0 auto; }
+        .img-frame { background: white; padding: 12px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08), 0 12px 40px rgba(0,0,0,0.06); border: 1px solid rgba(201,168,76,0.25); }
+        .img-frame img { width: 100%; height: auto; border-radius: 8px; display: block; max-height: 620px; object-fit: cover; }
+        .img-fallback { width: 100%; aspect-ratio: 16/10; background: linear-gradient(135deg, #F5EFE0, #EDE5D0); border-radius: 8px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #8B6914; }
+        .img-fallback svg { width: 56px; height: 56px; opacity: 0.4; }
+        .img-fallback span { font-family: 'Tajawal', sans-serif; font-size: 16px; opacity: 0.6; font-weight: 500; }
+        .letter-card { background: white; border-radius: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.03), 0 6px 20px rgba(0,0,0,0.05), 0 16px 48px rgba(0,0,0,0.05); position: relative; overflow: hidden; }
+        .letter-card::before { content: ''; position: absolute; top: 0; right: 0; left: 0; height: 5px; background: linear-gradient(90deg, #C9A84C, #E8D5A3, #C9A84C); }
+        .corner-d { position: absolute; width: 55px; height: 55px; opacity: 0.15; border-color: #C9A84C; border-style: solid; border-width: 0; }
+        .corner-d.tr { top: 28px; right: 28px; border-top-width: 2px; border-right-width: 2px; border-radius: 0 10px 0 0; }
+        .corner-d.tl { top: 28px; left: 28px; border-top-width: 2px; border-left-width: 2px; border-radius: 10px 0 0 0; }
+        .corner-d.br { bottom: 28px; right: 28px; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 10px 0; }
+        .corner-d.bl { bottom: 28px; left: 28px; border-bottom-width: 2px; border-left-width: 2px; border-radius: 0 0 0 10px; }
+        .letter-p { text-indent: 3rem; line-height: 2.8; font-size: 1.25rem; color: #2C2418; }
+        .watermark { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-family: 'Amiri', serif; font-size: 110px; color: rgba(201,168,76,0.025); white-space: nowrap; pointer-events: none; user-select: none; }
+        .sig-line { width: 140px; height: 2px; background: linear-gradient(90deg, #C9A84C, transparent); }
+        .video-outer { background: white; padding: 12px; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.06), 0 10px 30px rgba(0,0,0,0.06); border: 1px solid rgba(201,168,76,0.25); }
+        .video-thumb-link { display: block; position: relative; border-radius: 10px; overflow: hidden; cursor: pointer; background: #0a0a0a; text-decoration: none; }
+        .video-thumb-link img { width: 100%; height: auto; display: block; transition: transform 0.5s ease, filter 0.5s ease; }
+        .video-thumb-link:hover img { transform: scale(1.04); filter: brightness(0.45); }
+        .play-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; z-index: 2; }
+        .play-circle { width: 104px; height: 104px; border-radius: 50%; background: rgba(201,168,76,0.3); border: 4px solid rgba(232,213,163,0.95); display: flex; align-items: center; justify-content: center; transition: all 0.35s ease; backdrop-filter: blur(12px); position: relative; }
+        .video-thumb-link:hover .play-circle { background: rgba(201,168,76,0.5); transform: scale(1.18); border-color: #fff; box-shadow: 0 0 70px rgba(201,168,76,0.5); }
+        .play-circle svg { width: 44px; height: 44px; fill: #E8D5A3; margin-right: -5px; filter: drop-shadow(0 3px 10px rgba(0,0,0,0.4)); }
+        .play-label { font-family: 'Tajawal', sans-serif; font-size: 22px; font-weight: 800; color: white; text-shadow: 0 3px 24px rgba(0,0,0,0.9); letter-spacing: 1px; }
+        .play-sub { font-family: 'Tajawal', sans-serif; font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.6); text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
+        @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.2); opacity: 0; } }
+        .pulse-ring { position: absolute; width: 104px; height: 104px; border-radius: 50%; border: 2px solid rgba(232,213,163,0.5); animation: pulseRing 2s ease-out infinite; pointer-events: none; }
+        .yt-logo-badge { position: absolute; bottom: 16px; left: 16px; z-index: 3; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); padding: 6px 14px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+        .yt-logo-badge svg { width: 20px; height: 20px; }
+        .yt-logo-badge span { font-family: 'Tajawal', sans-serif; font-size: 13px; font-weight: 600; color: white; }
+        @keyframes softUp { 0% { opacity: 0; transform: translateY(25px); } 100% { opacity: 1; transform: translateY(0); } }
+        .anim { animation: softUp 0.7s ease-out forwards; opacity: 0; }
+        .a1 { animation-delay: 0.05s; } .a2 { animation-delay: 0.15s; }
+        .a3 { animation-delay: 0.3s; } .a4 { animation-delay: 0.45s; }
+        @media (max-width: 768px) {
+            .letter-p { text-indent: 1.5rem; line-height: 2.4; font-size: 1.1rem; }
+            .corner-d { width: 35px; height: 35px; }
+            .watermark { font-size: 55px; }
+            .img-frame img { max-height: 420px; }
+            .play-circle { width: 82px; height: 82px; }
+            .play-circle svg { width: 36px; height: 36px; }
+            .pulse-ring { width: 82px; height: 82px; }
+            .play-label { font-size: 18px; }
+        }
+    </style>
+</head>
+<body class="paper-bg">
+
+    <div class="gold-line"></div>
+
+    <header class="pt-14 pb-5 px-6 anim a1">
+        <div class="max-w-3xl mx-auto text-center">
+            <p class="font-tajawal text-gold-dark/60 text-sm tracking-[0.25em] uppercase mb-4 font-medium">Official Correspondence</p>
+            <h1 class="font-amiri text-4xl md:text-5xl font-bold text-darkBrown leading-tight mb-5">رسالة رسمية</h1>
+            <div class="ornament">
+                <div class="ln"></div>
+                <div style="color:#C9A84C; font-size:14px;">◆</div>
+                <div class="ln"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="px-4 md:px-6 pb-20">
+        <div class="max-w-3xl mx-auto">
+
+            <section class="mb-10 anim a1">
+                <div class="hero-img-wrap">
+                    <div class="img-frame">
+                        <img id="sheikhImg" src="https://z-cdn-media.chatglm.cn/files/ff916cdf-0e11-4388-818f-a72e117928bd.jpg?auth_key=1883178131-fb61b95af8c8482f92dda8e0d589b6f3-0-a69c9e473adf9e4ed576d8b1aa3aff44" alt="فضيلة الشيخ الدكتور علي قره داغي">
+                        <div class="img-fallback" id="sheikhFallback">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+                            <span>صورة فضيلة الشيخ</span>
+                        </div>
+                    </div>
+                    <p class="font-tajawal text-darkBrown/70 text-base text-center mt-4 font-medium">فضيلة الشيخ الدكتور/ علي قره داغي — حفظه الله</p>
+                </div>
+            </section>
+
+            <section class="mb-12 anim a2">
+                <div class="hero-img-wrap">
+                    <div class="img-frame">
+                        <img id="delegImg" src="https://z-cdn-media.chatglm.cn/files/35dbc114-ad58-4c7c-b6d2-9b806853c88a.jpg?auth_key=1883177497-9c02f0aa7abe43fc98a013f6ab13c7ce-0-72cb8ab7c1528c2a126d3ac9551b6319" alt="وفد بنك سويان">
+                        <div class="img-fallback" id="delegFallback">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
+                            <span>صورة وفد التفاوض</span>
+                        </div>
+                    </div>
+                    <p class="font-tajawal text-darkBrown/70 text-base text-center mt-4 font-medium">وفد بنك سويان — VIP Delegation of Sawyan Bank</p>
+                </div>
+            </section>
+
+            <section class="mb-12 anim a3">
+                <div class="letter-card p-8 md:p-12 lg:p-14">
+                    <div class="corner-d tr"></div><div class="corner-d tl"></div>
+                    <div class="corner-d br"></div><div class="corner-d bl"></div>
+                    <div class="watermark">تحالف دولي</div>
+                    <div class="relative z-10">
+                        <div class="mb-8">
+                            <p class="font-amiri text-2xl md:text-3xl font-bold text-darkBrown leading-relaxed mb-3">فضيلة الشيخ الدكتور/ علي قره داغي</p>
+                            <p class="font-amiri text-xl text-gold-dark font-bold">حفظه الله</p>
+                            <p class="font-tajawal text-darkBrown/60 text-base mt-2 font-medium">رئيس الاتحاد العالمي لعلماء المسلمين</p>
+                        </div>
+                        <div class="gold-line-thin mb-8"></div>
+                        <p class="font-amiri text-xl text-darkBrown/85 leading-loose mb-8">تحية طيبة مباركة، وبعد..</p>
+                        <div class="space-y-6">
+                            <p class="letter-p">يشرفنا التواصل مع فضيلتكم باسم <strong class="text-gold-dark font-bold">"تحالف دولي"</strong> يضم نخبة من رجال الأعمال وخبراء المصارف الدولية من عدة دول يعكفون حالياً على إعداد مشروع اقتصادي وتجاري دولي عملاق يمس عدة دول وبنوك مركزية.</p>
+                            <p class="letter-p">الجدير بالذكر أن هذه الثورة الاقتصادية التي سيحدثها هذا المشروع تتقاطع بشكل كبير مع العديد من اهتماماتكم وجهودكم المشكورة.</p>
+                            <p class="letter-p">ونظراً لتواجد وفد من المشروع في تركيا حالياً مكون من رجال أعمال وخبراء فإننا نتطلع إلى تشريفنا بعقد <strong class="text-gold-dark font-bold">جلسة عمل مغلقة</strong> مع فضيلتكم؛ لتقديم عرض شامل لهذه الثورة الاقتصادية القادمة وتوضيح مساحات العمل المشتركة مع فضيلتكم.</p>
+                        </div>
+                        <div class="gold-line-thin mt-10 mb-8"></div>
+                        <div style="text-align:left; direction:ltr;">
+                            <p class="font-amiri text-xl text-darkBrown/85 leading-loose" dir="rtl" style="text-align:left;">تفضلوا بقبول وافر التحية والتقدير ،،</p>
+                            <div class="sig-line" style="margin:10px 0 10px auto;"></div>
+                            <p class="font-tajawal text-gold-dark font-bold text-lg" dir="rtl" style="text-align:left;">ممثلو الوفد</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="anim a4">
+                <div class="text-center mb-7">
+                    <div class="ornament mb-5">
+                        <div class="ln"></div>
+                        <div style="color:#C9A84C; font-size:14px;">◆</div>
+                        <div class="ln"></div>
+                    </div>
+                    <h2 class="font-amiri text-3xl md:text-4xl font-bold text-darkBrown mb-2">فيديو تشويقي</h2>
+                </div>
+                <div class="video-outer">
+                    <a href="https://youtu.be/jA2_2ud86m8" target="_blank" rel="noopener noreferrer" class="video-thumb-link">
+                        <img src="https://img.youtube.com/vi/jA2_2ud86m8/maxresdefault.jpg" alt="فيديو تشويقي" onerror="this.src='https://img.youtube.com/vi/jA2_2ud86m8/hqdefault.jpg';">
+                        <div class="play-overlay">
+                            <div style="position:relative; display:flex; align-items:center; justify-content:center;">
+                                <div class="pulse-ring"></div>
+                                <div class="pulse-ring" style="animation-delay:0.6s;"></div>
+                                <div class="play-circle">
+                                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.04-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg>
+                                </div>
+                            </div>
+                            <p class="play-label">اضغط للمشاهدة</p>
+                            <p class="play-sub">يفتح على يوتيوب</p>
+                        </div>
+                        <div class="yt-logo-badge">
+                            <svg viewBox="0 0 24 24" fill="white"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            <span>YouTube</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="py-10 px-6">
+        <div class="gold-line mb-10"></div>
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="ornament mb-5">
+                <div class="ln" style="width:60px;"></div>
+                <div style="color:#C9A84C; font-size:12px;">◆</div>
+                <div class="ln" style="width:60px;"></div>
+            </div>
+            <p class="font-tajawal text-darkBrown/50 text-sm tracking-wider font-medium">تحالف دولي — International Alliance © 2025</p>
+            <p class="font-tajawal text-darkBrown/35 text-sm mt-2 font-medium">مراسلة رسمية — سري وخاص</p>
+        </div>
+    </footer>
+
+    <div class="gold-line"></div>
+
+    <script>
+        document.getElementById('sheikhImg').addEventListener('error', function() {
+            this.style.display = 'none';
+            document.getElementById('sheikhFallback').style.display = 'flex';
+        });
+        document.getElementById('delegImg').addEventListener('error', function() {
+            this.style.display = 'none';
+            document.getElementById('delegFallback').style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
