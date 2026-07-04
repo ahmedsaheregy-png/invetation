@@ -46,6 +46,8 @@
         .letter-p { text-indent: 3rem; line-height: 2.8; font-size: 1.25rem; color: #2C2418; }
         .watermark { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-family: 'Amiri', serif; font-size: 110px; color: rgba(201,168,76,0.025); white-space: nowrap; pointer-events: none; user-select: none; }
         .sig-line { width: 140px; height: 2px; background: linear-gradient(90deg, #C9A84C, transparent); }
+        .highlight-box { background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.15)); border-right: 4px solid #C9A84C; border-radius: 0 12px 12px 0; padding: 20px 24px; margin: 8px 0; }
+        .highlight-text { font-family: 'Amiri', serif; font-size: 1.45rem; font-weight: 700; color: #6B4F0A; line-height: 2.2; }
         .video-outer { background: white; padding: 12px; border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.06), 0 10px 30px rgba(0,0,0,0.06); border: 1px solid rgba(201,168,76,0.25); }
         .video-thumb-link { display: block; position: relative; border-radius: 10px; overflow: hidden; cursor: pointer; background: #0a0a0a; text-decoration: none; }
         .video-thumb-link img { width: 100%; height: auto; display: block; transition: transform 0.5s ease, filter 0.5s ease; }
@@ -74,6 +76,7 @@
             .play-circle svg { width: 36px; height: 36px; }
             .pulse-ring { width: 82px; height: 82px; }
             .play-label { font-size: 18px; }
+            .highlight-text { font-size: 1.2rem; padding: 16px 18px; }
         }
     </style>
 </head>
@@ -105,20 +108,20 @@
                             <span>صورة فضيلة الشيخ</span>
                         </div>
                     </div>
-                    <p class="font-tajawal text-darkBrown/70 text-base text-center mt-4 font-medium">فضيلة الشيخ الدكتور/ علي قره داغي — حفظه الله</p>
+                    <p class="font-amiri text-xl md:text-2xl text-center mt-5 font-bold" style="color:#6B4F0A;">فضيلة الشيخ الدكتور/ علي قره داغي — حفظه الله</p>
                 </div>
             </section>
 
             <section class="mb-12 anim a2">
                 <div class="hero-img-wrap">
                     <div class="img-frame">
-                        <img id="delegImg" src="https://z-cdn-media.chatglm.cn/files/35dbc114-ad58-4c7c-b6d2-9b806853c88a.jpg?auth_key=1883177497-9c02f0aa7abe43fc98a013f6ab13c7ce-0-72cb8ab7c1528c2a126d3ac9551b6319" alt="وفد بنك سويان">
+                        <img id="delegImg" src="https://z-cdn-media.chatglm.cn/files/35dbc114-ad58-4c7c-b6d2-9b806853c88a.jpg?auth_key=1883177497-9c02f0aa7abe43fc98a013f6ab13c7ce-0-72cb8ab7c1528c2a126d3ac9551b6319" alt="وفد SAWYAN BANK">
                         <div class="img-fallback" id="delegFallback">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m12 0a5.971 5.971 0 0 0-.941-3.197m0 0A5.995 5.995 0 0 0 12 12.75a5.995 5.995 0 0 0-5.058 2.772m0 0a3 3 0 0 0-4.681 2.72 8.986 8.986 0 0 0 3.74.477m.94-3.197a5.971 5.971 0 0 0-.94 3.197M15 6.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm6 3a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Zm-13.5 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg>
                             <span>صورة وفد التفاوض</span>
                         </div>
                     </div>
-                    <p class="font-tajawal text-darkBrown/70 text-base text-center mt-4 font-medium">وفد بنك سويان — VIP Delegation of Sawyan Bank</p>
+                    <p class="font-tajawal text-lg md:text-xl text-center mt-5 font-bold" style="color:#6B4F0A;">وفد SAWYAN BANK — VIP Delegation</p>
                 </div>
             </section>
 
@@ -136,9 +139,11 @@
                         <div class="gold-line-thin mb-8"></div>
                         <p class="font-amiri text-xl text-darkBrown/85 leading-loose mb-8">تحية طيبة مباركة، وبعد..</p>
                         <div class="space-y-6">
-                            <p class="letter-p">يشرفنا التواصل مع فضيلتكم باسم <strong class="text-gold-dark font-bold">"تحالف دولي"</strong> يضم نخبة من رجال الأعمال وخبراء المصارف الدولية من عدة دول يعكفون حالياً على إعداد مشروع اقتصادي وتجاري دولي عملاق يمس عدة دول وبنوك مركزية.</p>
+                            <p class="letter-p">يشرفنا التواصل مع فضيلتكم باسم <strong class="text-gold-dark font-bold">"تحالف دولي"</strong> يضم نخبة من رجال الأعمال وخبراء المصارف الدولية من عدة دول يعكفون حالياً على تنفيذ مشروع اقتصادي وتجاري دولي عملاق يمس عدة دول وبنوك مركزية.</p>
                             <p class="letter-p">الجدير بالذكر أن هذه الثورة الاقتصادية التي سيحدثها هذا المشروع تتقاطع بشكل كبير مع العديد من اهتماماتكم وجهودكم المشكورة.</p>
-                            <p class="letter-p">ونظراً لتواجد وفد من المشروع في تركيا حالياً مكون من رجال أعمال وخبراء فإننا نتطلع إلى تشريفنا بعقد <strong class="text-gold-dark font-bold">جلسة عمل مغلقة</strong> مع فضيلتكم؛ لتقديم عرض شامل لهذه الثورة الاقتصادية القادمة وتوضيح مساحات العمل المشتركة مع فضيلتكم.</p>
+                            <div class="highlight-box">
+                                <p class="highlight-text">نتطلع إلى تشريفنا بعقد جلسة عمل مغلقة مع فضيلتكم؛ لتقديم عرض شامل لهذه الثورة الاقتصادية القادمة وتوضيح مساحات العمل المشتركة مع فضيلتكم.</p>
+                            </div>
                         </div>
                         <div class="gold-line-thin mt-10 mb-8"></div>
                         <div style="text-align:left; direction:ltr;">
